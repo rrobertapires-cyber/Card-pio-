@@ -1,0 +1,142 @@
+index.html<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio Tempero da Tia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d0c;--card:#1d1514;--line:#33241f;--text:#f6ece4;--muted:#b9a79b;--red:#d3262f;--red-soft:#3a1517;--gold:#f0b35a;--wa:#25d366;--display:'Bebas Neue','Impact',sans-serif;--body:'Nunito',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45;padding-bottom:84px}
+a{color:inherit}
+header{padding:32px 16px 20px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#3a1517 0%,var(--bg) 70%)}
+header h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw,68px);letter-spacing:.03em;margin:0;line-height:1;color:#ff4a52}
+header p{margin:6px 0 0;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.badge{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.badge.on{background:#12301c;border-color:#1f6b38;color:#7ff0a4}
+.badge.off{background:var(--red-soft);border-color:#7a2a2e;color:#ff9a9f}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav ul{list-style:none;margin:0;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{display:block;white-space:nowrap;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a.active{background:var(--red);border-color:var(--red)}
+main{max-width:720px;margin:0 auto;padding:8px 16px 0}
+section{margin-top:26px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--red);padding-bottom:6px;margin-bottom:12px}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:32px;letter-spacing:.04em;margin:0;line-height:1.1}
+.sec-head .tag{font-family:var(--display);font-size:30px;color:var(--gold);white-space:nowrap}
+.note{color:var(--muted);font-size:14px;margin:0 0 12px}
+.list{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.item .info{flex:1;min-width:0}
+.item .name{font-weight:800}
+.item .desc{color:var(--muted);font-size:14px}
+.price{font-family:var(--display);font-size:24px;color:var(--gold);white-space:nowrap}
+.order{flex:none;text-decoration:none;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;min-height:40px;display:inline-flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips a{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.group{margin-bottom:14px}
+.group h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.combo{background:linear-gradient(135deg,var(--red-soft),var(--card));border:1px solid #7a2a2e;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px}
+.combo .info{flex:1}
+.combo .name{font-weight:800;font-size:18px}
+footer{max-width:720px;margin:36px auto 0;padding:24px 16px;border-top:1px solid var(--line);display:grid;gap:14px}
+footer h2{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:.04em;margin:0}
+footer dl{margin:0;display:grid;gap:10px}
+footer dt{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+footer dd{margin:0}
+footer a{color:var(--gold)}
+.small{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+.fab{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:var(--wa);color:#06260f;font-weight:800;font-size:17px;text-decoration:none;padding:14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tempero da Tia</h1>
+  <p>Bar e petiscaria · Comida caseira feita com amor</p>
+  <div class="badges">
+    <span class="badge" id="status">Quarta a segunda, 18h à 1h</span>
+    <span class="badge">Delivery disponível</span>
+  </div>
+</header>
+<nav aria-label="Categorias"><ul id="nav"></ul></nav>
+<main id="menu"></main>
+<footer>
+  <h2>Onde estamos</h2>
+  <dl>
+    <div><dt>Endereço</dt><dd>R. D (Cj. Res Marcos Freire), 105 – Centro, Fortaleza – CE, 60762-515<br><a href="https://maps.app.goo.gl/vYBycof7aXSiBfxTA?g_st=ii">Ver no Google Maps</a></dd></div>
+    <div><dt>Horário</dt><dd>Quarta a segunda, das 18h à 1h da manhã. Fechado às terças.</dd></div>
+    <div><dt>Delivery</dt><dd>Sim. A taxa depende da distância, combine pelo WhatsApp.</dd></div>
+    <div><dt>Pagamento</dt><dd>Cartão de débito e crédito</dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/temperodatiaofc">@temperodatiaofc</a></dd></div>
+    <div><dt>WhatsApp</dt><dd>+55 85 92010678</dd></div>
+  </dl>
+  <p class="small">Tempero da Tia · Sabor que acolhe, carinho que fica</p>
+</footer>
+<a class="fab" id="fab" href="#">Fazer pedido no WhatsApp</a>
+<script>
+const WA = "558592010678";
+const wa = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+const brl = n => "R$ " + n.toFixed(2).replace(".", ",");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MENU = [
+  { id:"espetinhos", title:"Espetinhos", tag:"R$ 9,00 cada", note:"Todos os espetinhos custam o mesmo preço.",
+    chips:["Frango","Azinha","Coração de frango","Coração de boi","Cupim","Fraldinha","Carne com bacon","Linguiça","Porco","Tripa"], chipPrefix:"Espetinho de " },
+  { id:"combo", title:"Combo", combo:{ name:"Espetinho + arroz ou baião + farofa e vinagrete", price:15 } },
+  { id:"pratinhos", title:"Pratinhos", tag:"R$ 15,00", note:"Escolha 2 guarnições e o acompanhamento.",
+    groups:[
+      { label:"Guarnições", chips:["Creme de frango","Vatapá de camarão","Vatapá de frango","Escondidinho","Lasanha"], prefix:"Pratinho com " },
+      { label:"Acompanhamento", chips:["Arroz","Arroz à grega","Baião cremoso","Vinagrete","Farofa"], prefix:"Acompanhamento: " } ] },
+  { id:"cardapio", title:"Pratos e porções caseiras",
+    items:[["Torta de frango ou carne de sol","",13],["Escondidinho de carne de sol","",13],["Lasanha","",13],["Creme de frango","Porção",6],["Vatapá de camarão","Porção",6],["Vatapá de frango","Porção",6]] },
+  { id:"bolinhas", title:"Bolinhas", tag:"12 und · R$ 18,00", note:"Escolha o sabor.",
+    chips:["Peixe","Queijo","Carne do sol","Frango com creme","Arraia"], chipPrefix:"Bolinhas de " },
+  { id:"pastelzinhos", title:"Pastelzinhos", tag:"12 und · R$ 20,00", note:"Escolha o sabor.",
+    chips:["Queijos","Carne do sol com queijo","Carne"], chipPrefix:"Pastelzinhos de " },
+  { id:"porcoes", title:"Porções",
+    items:[["Porção de batata frita","",16],["Batata frita gourmet","Com cream cheese e bacon",20],["Porção de piaba","",16],["Camarão","250 g",12],["Caranguejo","Unidade",7]] },
+  { id:"alcoolicas", title:"Bebidas alcoólicas",
+    items:[["Heineken","",10],["Smirnoff","",10],["Skol Beats","",10],["Skol","",5],["Brahma Duplo Malte","",5],["Brahma Chopp","",6],["Brahma Chopp","Lata",6],["Itaipava","Lata",6],["Dose de Coca Ouro","",3]] },
+  { id:"naoalcoolicas", title:"Bebidas sem álcool",
+    items:[["Red Bull","",12],["Refrigerante","Lata",5],["Refrigerante","1 litro",12],["Refrigerante","2 litros",15],["Água sem gás","",3],["Água com gás","",4]] }
+];
+const menu = document.getElementById("menu"), nav = document.getElementById("nav");
+let html = "", navHtml = "";
+for (const s of MENU) {
+  navHtml += `<li><a href="#${s.id}" data-id="${s.id}">${esc(s.title)}</a></li>`;
+  html += `<section id="${s.id}"><div class="sec-head"><h2>${esc(s.title)}</h2>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ""}</div>`;
+  if (s.note) html += `<p class="note">${esc(s.note)}</p>`;
+  if (s.combo) html += `<div class="combo"><div class="info"><div class="name">${esc(s.combo.name)}</div></div><div class="price">${brl(s.combo.price)}</div><a class="order" href="${wa("Olá! Quero 1 Combo (" + s.combo.name + ").")}">Pedir</a></div>`;
+  if (s.chips) html += `<ul class="chips">` + s.chips.map(c => `<li><a href="${wa("Olá! Quero " + s.chipPrefix + c.toLowerCase() + ".")}">${esc(c)}</a></li>`).join("") + `</ul>`;
+  if (s.groups) for (const g of s.groups) html += `<div class="group"><h3>${esc(g.label)}</h3><ul class="chips">` + g.chips.map(c => `<li><a href="${wa("Olá! Quero " + g.prefix + c + ".")}">${esc(c)}</a></li>`).join("") + `</ul></div>`;
+  if (s.items) html += `<ul class="list">` + s.items.map(([n, d, p]) => {
+    const label = n + (d ? " (" + d + ")" : "");
+    return `<li class="item"><div class="info"><div class="name">${esc(n)}</div>${d ? `<div class="desc">${esc(d)}</div>` : ""}</div><div class="price">${brl(p)}</div><a class="order" href="${wa("Olá! Quero 1 " + label + ".")}">Pedir</a></li>`;
+  }).join("") + `</ul>`;
+  html += `</section>`;
+}
+menu.innerHTML = html;
+nav.innerHTML = navHtml;
+document.getElementById("fab").href = wa("Olá! Vi o cardápio do Tempero da Tia e quero fazer um pedido.");
+(function () {
+  const d = new Date(), day = d.getDay(), h = d.getHours();
+  const open = (h >= 18 && day !== 2) || (h < 1 && day !== 3);
+  const el = document.getElementById("status");
+  el.textContent = open ? "Aberto agora · até 1h" : "Fechado agora · abre às 18h";
+  el.className = "badge " + (open ? "on" : "off");
+})();
+try {
+  const links = [...nav.querySelectorAll("a")];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) links.forEach(a => {
+      const on = a.dataset.id === e.target.id; a.classList.toggle("active", on);
+      if (on) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2;
+    }); });
+  }, { rootMargin: "-80px 0px -70% 0px" });
+  document.querySelectorAll("main section").forEach(s => io.observe(s));
+} catch (e) {}
+</script>
+</body>
+</html>
